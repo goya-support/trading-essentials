@@ -52,6 +52,7 @@ Watch.lua
 Selling.lua
 Shopping.lua
 Profit.lua
+Crafting.lua
 Gold.lua
 UI\Widgets.lua
 UI\Order.lua
@@ -62,6 +63,7 @@ UI\ItemTooltip.lua
 UI\Options.lua
 UI\Export.lua
 UI\StockTab.lua
+UI\CraftsTab.lua
 UI\AuctionsTab.lua
 UI\StatsTab.lua
 UI\GoldTab.lua

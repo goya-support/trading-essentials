@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "Rasteransicht",
     ["Show bound items"] = "Gebundene Gegenstände zeigen",
     ["Of which bound"] = "Davon gebunden",
+
+    -- Crafts tab
+    ["Craftable now"] = "Herstellbar",
+    ["Missing a few"] = "Fast komplett",
+    ["Possible"] = "Möglich",
+    ["Cost"] = "Kosten",
+    ["Gain"] = "Gewinn",
+    ["Total gain"] = "Gesamtgewinn",
+    ["Known recipes"] = "Bekannte Rezepte",
+    ["Possible gain"] = "Möglicher Gewinn",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "Was die mit deinem Bestand möglichen Herstellungen einbringen würden, nur die lohnenden",
+    ["Show unprofitable crafts"] = "Unrentable Herstellungen zeigen",
+    ["Recipes are read when you open a profession window."] = "Rezepte werden gelesen, wenn du ein Berufsfenster öffnest.",
+    ["Open a profession window to add its recipes."] = "Öffne ein Berufsfenster, um seine Rezepte hinzuzufügen.",
+    ["Known by"] = "Bekannt bei",
+    ["Gain per craft"] = "Gewinn pro Herstellung",
+    ["Missing for one craft"] = "Fehlt für eine Herstellung",
     ["Source: Auctionator"] = "Quelle: Auctionator",
     ["Source: your recent sales"] = "Quelle: deine letzten Verkäufe",
     ["Change over 7 days"] = "Änderung in 7 Tagen",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d T",
     ["%d h"] = "%d Std.",
     ["%d min"] = "%d Min.",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Verwendung: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Verwendung: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "Linksklick: öffnen oder schließen",

@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "网格视图",
     ["Show bound items"] = "显示已绑定物品",
     ["Of which bound"] = "其中已绑定",
+
+    -- Crafts tab
+    ["Craftable now"] = "现在可制作",
+    ["Missing a few"] = "差一点",
+    ["Possible"] = "可制作",
+    ["Cost"] = "成本",
+    ["Gain"] = "收益",
+    ["Total gain"] = "总收益",
+    ["Known recipes"] = "已知配方",
+    ["Possible gain"] = "可得收益",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "库存允许的制作能带来的收益，仅计有利可图的",
+    ["Show unprofitable crafts"] = "显示无利可图的制作",
+    ["Recipes are read when you open a profession window."] = "打开专业窗口时读取配方。",
+    ["Open a profession window to add its recipes."] = "打开专业窗口以添加其配方。",
+    ["Known by"] = "已学会",
+    ["Gain per craft"] = "每次制作收益",
+    ["Missing for one craft"] = "一次制作还缺",
     ["Source: Auctionator"] = "来源：Auctionator",
     ["Source: your recent sales"] = "来源：你最近的售出记录",
     ["Change over 7 days"] = "7天变化",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d天",
     ["%d h"] = "%d小时",
     ["%d min"] = "%d分钟",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "用法：/tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "用法：/tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "左键：打开或关闭",

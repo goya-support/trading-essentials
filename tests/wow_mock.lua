@@ -699,6 +699,27 @@ local function InstallApi()
             assert(type(isRecraft) == "boolean")
             return assert(world.recipes[recipeID], "No such recipe")
         end,
+        -- The open profession window: nil while none is open.
+        IsTradeSkillReady = function() return world.profession ~= nil end,
+        IsTradeSkillLinked = function() return world.profession ~= nil and world.profession.linked == true end,
+        IsTradeSkillGuild = function() return false end,
+        IsNPCCrafting = function() return false end,
+        GetBaseProfessionInfo = function()
+            local profession = world.profession
+            return profession and { professionID = profession.id, professionName = profession.name } or {}
+        end,
+        GetAllRecipeIDs = function()
+            assert(world.profession, "No profession window open")
+            return world.profession.recipeIDs
+        end,
+        GetRecipeInfo = function(recipeID)
+            local recipe = world.recipes[recipeID]
+            if not recipe then
+                return nil
+            end
+            return { recipeID = recipeID, name = recipe.name, icon = recipe.icon, learned = recipe.learned ~= false,
+                isRecraft = false, isSalvageRecipe = recipe.salvage == true }
+        end,
     }
 
     G.C_Container = {

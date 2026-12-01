@@ -51,6 +51,7 @@ The tag name becomes the addon's version. A tag containing `alpha` or `beta` pub
 | `Selling.lua` | Quick selling: what can be listed, the price to propose, the listing |
 | `Shopping.lua` | The shopping list of the tracked recipes, its quantities and buying |
 | `Profit.lua` | What each item earns, how well it sells, and the advice deduced from them |
+| `Crafting.lua` | The recipes each character learned, read when a profession opens, and what the stock lets them craft at what gain |
 | `Locales.lua`, `Locales/` | Language selection and translations (English is the key and the fallback) |
 | `UI/` | Window, tables, tabs, settings page and its order section, item tooltips, the auction house tab and its quick sell and shopping views |
 | `Media/` | Textures: `Icon.tga`, the addon's icon (minimap, window portrait, addon list) |

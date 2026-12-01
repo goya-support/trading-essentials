@@ -23,6 +23,7 @@ Trading Essentials records your auction house business for the whole account and
 - **Profit per item**: after fees and what the units cost you, with sell-through, time to sell and a short verdict.
 - **Stock**: bags, banks, Warband bank, mail and auctions for every character, shown as a bag-style grid or a list, bound items on request.
 - **Gold**: curve, best and worst days, and the auction house's share.
+- **Crafts**: what your recipes can make from your stock, and what each craft would earn at today's prices.
 - **At the auction house**: quick selling and a shopping list built from your tracked recipes.
 - **Tooltips**: your stock, sales and profit for any item.
 

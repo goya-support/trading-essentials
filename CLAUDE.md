@@ -64,3 +64,9 @@ nothing. Releases go through CurseForge (docs/development.md).
   `stock.boundBank`, `warband.boundItems`). A "Show bound items" box in the Stock tab shows them there and in
   item tooltips (`ui.showBound`, off by default). They have no value and stay out of the history; the
   shopping list always counts them.
+- 2026-12-01: a Crafts tab, second after Stock: each character's learned recipes, read when a profession
+  window opens (`characters[key].professions[professionID].recipes`), crossed with the stock (bags, bank,
+  Warband bank, bound included) and auction house prices: crafts possible, cost (held components at
+  their price too), sale after the cut, gain, margin, total gain. Filters Craftable now / Missing a few /
+  All; unprofitable or unpriced crafts only with "Show unprofitable crafts" (`ui.showUnprofitable`).
+  Multicraft, resourcefulness and concentration are not estimated.

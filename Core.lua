@@ -264,7 +264,7 @@ SlashCmdList.TRADINGESSENTIALS = function(message)
     command = command:lower()
     if command == "" then
         ns.UI.Toggle()
-    elseif command == "auctions" or command == "stock" or command == "stats" or command == "gold" then
+    elseif command == "auctions" or command == "stock" or command == "crafts" or command == "stats" or command == "gold" then
         ns.UI.Open(command)
     elseif command == "scan" then
         ns.Market.Scan()
@@ -281,7 +281,7 @@ SlashCmdList.TRADINGESSENTIALS = function(message)
     elseif command == "tooltip" then
         ns.UI.ToggleItemTooltip()
     else
-        ns.Print(L["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"])
+        ns.Print(L["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"])
     end
 end
 

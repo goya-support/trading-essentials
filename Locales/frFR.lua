@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "Vue en cases",
     ["Show bound items"] = "Afficher les objets liés",
     ["Of which bound"] = "Dont liés",
+
+    -- Crafts tab
+    ["Craftable now"] = "Faisables",
+    ["Missing a few"] = "Il en manque peu",
+    ["Possible"] = "Possible",
+    ["Cost"] = "Coût",
+    ["Gain"] = "Gain",
+    ["Total gain"] = "Gain total",
+    ["Known recipes"] = "Recettes connues",
+    ["Possible gain"] = "Gain possible",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "Ce que rapporteraient les créations que permet votre stock, rentables seulement",
+    ["Show unprofitable crafts"] = "Afficher les créations non rentables",
+    ["Recipes are read when you open a profession window."] = "Les recettes sont lues quand vous ouvrez la fenêtre d'un métier.",
+    ["Open a profession window to add its recipes."] = "Ouvrez la fenêtre d'un métier pour ajouter ses recettes.",
+    ["Known by"] = "Connue de",
+    ["Gain per craft"] = "Gain par création",
+    ["Missing for one craft"] = "Manque pour une création",
     ["Source: Auctionator"] = "Source : Auctionator",
     ["Source: your recent sales"] = "Source : vos ventes récentes",
     ["Change over 7 days"] = "Évolution sur 7 jours",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d j",
     ["%d h"] = "%d h",
     ["%d min"] = "%d min",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Utilisation : /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Utilisation : /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "Clic gauche : ouvrir ou fermer",

@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "Vista a griglia",
     ["Show bound items"] = "Mostra oggetti vincolati",
     ["Of which bound"] = "Di cui vincolati",
+
+    -- Crafts tab
+    ["Craftable now"] = "Creabili",
+    ["Missing a few"] = "Manca poco",
+    ["Possible"] = "Possibili",
+    ["Cost"] = "Costo",
+    ["Gain"] = "Guadagno",
+    ["Total gain"] = "Guadagno totale",
+    ["Known recipes"] = "Ricette note",
+    ["Possible gain"] = "Guadagno possibile",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "Quanto renderebbero le creazioni consentite dalle tue scorte, solo quelle redditizie",
+    ["Show unprofitable crafts"] = "Mostra creazioni non redditizie",
+    ["Recipes are read when you open a profession window."] = "Le ricette vengono lette quando apri la finestra di una professione.",
+    ["Open a profession window to add its recipes."] = "Apri la finestra di una professione per aggiungerne le ricette.",
+    ["Known by"] = "Nota a",
+    ["Gain per craft"] = "Guadagno per creazione",
+    ["Missing for one craft"] = "Manca per una creazione",
     ["Source: Auctionator"] = "Fonte: Auctionator",
     ["Source: your recent sales"] = "Fonte: le tue vendite recenti",
     ["Change over 7 days"] = "Variazione in 7 giorni",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d g",
     ["%d h"] = "%d h",
     ["%d min"] = "%d min",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Uso: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Uso: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "Clic sinistro: apri o chiudi",

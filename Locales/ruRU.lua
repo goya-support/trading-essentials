@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "Сетка",
     ["Show bound items"] = "Показывать персональные",
     ["Of which bound"] = "Из них персональных",
+
+    -- Crafts tab
+    ["Craftable now"] = "Можно создать",
+    ["Missing a few"] = "Почти хватает",
+    ["Possible"] = "Можно",
+    ["Cost"] = "Затраты",
+    ["Gain"] = "Прибыль",
+    ["Total gain"] = "Всего прибыли",
+    ["Known recipes"] = "Известные рецепты",
+    ["Possible gain"] = "Возможная прибыль",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "Сколько принесли бы изделия, которые позволяет ваш запас, только выгодные",
+    ["Show unprofitable crafts"] = "Показывать невыгодные",
+    ["Recipes are read when you open a profession window."] = "Рецепты читаются, когда вы открываете окно профессии.",
+    ["Open a profession window to add its recipes."] = "Откройте окно профессии, чтобы добавить её рецепты.",
+    ["Known by"] = "Знают",
+    ["Gain per craft"] = "Прибыль за изделие",
+    ["Missing for one craft"] = "Не хватает на одно изделие",
     ["Source: Auctionator"] = "Источник: Auctionator",
     ["Source: your recent sales"] = "Источник: ваши недавние продажи",
     ["Change over 7 days"] = "Изменение за 7 дней",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d дн.",
     ["%d h"] = "%d ч",
     ["%d min"] = "%d мин",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Использование: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Использование: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "ЛКМ: открыть или закрыть",

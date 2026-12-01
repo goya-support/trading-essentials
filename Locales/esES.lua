@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "Vista de cuadrícula",
     ["Show bound items"] = "Mostrar objetos ligados",
     ["Of which bound"] = "De ellos, ligados",
+
+    -- Crafts tab
+    ["Craftable now"] = "Fabricables",
+    ["Missing a few"] = "Falta poco",
+    ["Possible"] = "Posibles",
+    ["Cost"] = "Coste",
+    ["Gain"] = "Ganancia",
+    ["Total gain"] = "Ganancia total",
+    ["Known recipes"] = "Recetas conocidas",
+    ["Possible gain"] = "Ganancia posible",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "Lo que ganarían las fabricaciones que permiten tus existencias, solo las rentables",
+    ["Show unprofitable crafts"] = "Mostrar fabricaciones no rentables",
+    ["Recipes are read when you open a profession window."] = "Las recetas se leen al abrir la ventana de una profesión.",
+    ["Open a profession window to add its recipes."] = "Abre la ventana de una profesión para añadir sus recetas.",
+    ["Known by"] = "La conoce",
+    ["Gain per craft"] = "Ganancia por fabricación",
+    ["Missing for one craft"] = "Falta para una fabricación",
     ["Source: Auctionator"] = "Fuente: Auctionator",
     ["Source: your recent sales"] = "Fuente: tus ventas recientes",
     ["Change over 7 days"] = "Cambio en 7 días",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d d",
     ["%d h"] = "%d h",
     ["%d min"] = "%d min",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Uso: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "Uso: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "Clic izquierdo: abrir o cerrar",

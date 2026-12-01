@@ -1924,6 +1924,15 @@ local function layoutFixture()
         local letter = string.char(96 + i)
         setCharacterGold(ns, world, LONGEST_NAME:sub(1, 11) .. letter .. "-Hyjal", { { -40, GOLD_CAP / 2 }, { 0, GOLD_CAP } }, "WARRIOR")
     end
+    local recipes = {}
+    for i = 1, 40 do
+        recipes[7000 + i] = {
+            name = "A recipe with a really very long name, number " .. i, outputItemID = 5000 + i, outputQuantity = 1,
+            slots = { { tiers = { 5000 + (i % 40) + 1 }, quantity = i % 3 == 0 and 99999 or 1 } },
+        }
+    end
+    TradingEssentialsDB.characters[PLAYER_KEY].professions = { [171] = { name = "Alchemy", readAt = world.now, recipes = recipes } }
+    TradingEssentialsDB.ui.showUnprofitable = true -- Rows with losses too, the longest amounts.
     return ns, world
 end
 
@@ -1979,7 +1988,7 @@ local function activePane(frame)
     end
 end
 
-for _, tab in ipairs({ "auctions", "stock", "stats", "gold" }) do
+for _, tab in ipairs({ "auctions", "stock", "crafts", "stats", "gold" }) do
     layoutTest("layout: the " .. tab .. " tab keeps everything inside the window", function()
         local ns = layoutFixture()
         ns.UI.Open(tab)
@@ -2075,7 +2084,7 @@ end
 
 layoutTest("layout: filter buttons sit side by side, inside their group", function()
     local ns = layoutFixture()
-    for _, tab in ipairs({ "auctions", "stock", "stats", "gold" }) do
+    for _, tab in ipairs({ "auctions", "stock", "crafts", "stats", "gold" }) do
         ns.UI.Open(tab)
         for _, object in ipairs(Mock.Objects()) do
             if rawget(object, "buttons") and Mock.IsVisible(object) then
@@ -2098,7 +2107,7 @@ end)
 
 layoutTest("layout: nothing spills out of the card or row that holds it", function()
     local ns = layoutFixture()
-    for _, tab in ipairs({ "auctions", "stock", "stats", "gold" }) do
+    for _, tab in ipairs({ "auctions", "stock", "crafts", "stats", "gold" }) do
         ns.UI.Open(tab)
         local _, pane = activePane(TradingEssentialsMainFrame)
         for _, item in ipairs(visibleContent(activePane(TradingEssentialsMainFrame))) do
@@ -2136,7 +2145,7 @@ end)
 layoutTest("layout: table columns use the width they are given", function()
     local ns = layoutFixture()
     local tables = captureTables(ns)
-    for _, tab in ipairs({ "auctions", "stock", "stats", "gold" }) do
+    for _, tab in ipairs({ "auctions", "stock", "crafts", "stats", "gold" }) do
         ns.UI.Open(tab)
     end
     for index, tbl in ipairs(tables) do
@@ -2165,10 +2174,10 @@ end)
 layoutTest("layout: table columns fit beside the scroll bar", function()
     local ns = layoutFixture()
     local tables = captureTables(ns)
-    for _, tab in ipairs({ "auctions", "stock", "stats", "gold" }) do
+    for _, tab in ipairs({ "auctions", "stock", "crafts", "stats", "gold" }) do
         ns.UI.Open(tab)
     end
-    eq(#tables, 4)
+    eq(#tables, 5)
     for index, tbl in ipairs(tables) do
         local list = Mock.Rect(tbl.ScrollBox)
         for _, column in ipairs(tbl.columns) do
@@ -3287,15 +3296,15 @@ end
 
 test("an order keeps the known keys, drops the others, and gives new ones their default rank", function()
     local ns = Mock.Boot()
-    eq(orderText(ns, "tabs"), "stock,auctions,stats,gold", "the default")
+    eq(orderText(ns, "tabs"), "stock,crafts,auctions,stats,gold", "the default")
     eq(orderText(ns, "tooltip"), "stock,market,watch,sales,profit")
     eq(orderText(ns, "tiles"), "net,profit,sales,spent,fees,sellThrough,stockValue,goldChange")
 
     TradingEssentialsDB.ui.order = { tabs = { "gold", "gone", "stats", "gold" } }
-    eq(orderText(ns, "tabs"), "stock,auctions,gold,stats")
+    eq(orderText(ns, "tabs"), "stock,crafts,auctions,gold,stats")
 
     eq(ns.UI.MoveInOrder("tabs", "stats", -1), true)
-    eq(orderText(ns, "tabs"), "stock,auctions,stats,gold")
+    eq(orderText(ns, "tabs"), "stock,crafts,auctions,stats,gold")
     eq(TradingEssentialsDB.ui.order, nil, "the default order saves nothing")
     eq(ns.UI.MoveInOrder("tabs", "stock", -1), false, "already first")
     eq(ns.UI.MoveInOrder("tabs", "gold", 1), false, "already last")
@@ -3320,7 +3329,7 @@ test("the settings page ends with the order of the tabs, tooltip blocks and Stat
     eq(header ~= nil, true, "a section of the main page")
     local lists = orderRows(page)
     local tabs = lists["Window tabs"]
-    eq(#tabs, 4)
+    eq(#tabs, 5)
     eq(#lists["Item tooltips"], 5)
     eq(#lists["Stats tiles"], 8)
     eq(lists["Item tooltips"][2].Label:GetText(), "Auction house price")
@@ -3328,13 +3337,13 @@ test("the settings page ends with the order of the tabs, tooltip blocks and Stat
 
     eq(tabs[1].Label:GetText(), "Stock")
     eq(tabs[1].Up.enabled, false, "the first cannot go up")
-    eq(tabs[4].Down.enabled, false, "the last cannot go down")
+    eq(tabs[5].Down.enabled, false, "the last cannot go down")
     tabs[1].Down.scripts.OnClick(tabs[1].Down)
-    eq(tabs[1].Label:GetText(), "Auctions")
+    eq(tabs[1].Label:GetText(), "Crafts")
     eq(tabs[2].Label:GetText(), "Stock")
     eq(tabs[1].Up.enabled, false)
     eq(tabs[2].Up.enabled, true)
-    eq(orderText(ns, "tabs"), "auctions,stock,stats,gold", "saved")
+    eq(orderText(ns, "tabs"), "crafts,stock,auctions,stats,gold", "saved")
 
     local reset = frameWithin("UIPanelButtonTemplate", page)
     eq(reset:GetText(), "Default order")
@@ -3352,8 +3361,9 @@ end)
 
 test("the window's tabs follow the order, and the first one opens first", function()
     local ns = Mock.Boot()
-    ns.UI.MoveInOrder("tabs", "stats", -1)
-    ns.UI.MoveInOrder("tabs", "stats", -1)
+    for _ = 1, 3 do
+        ns.UI.MoveInOrder("tabs", "stats", -1)
+    end
     SlashCmdList.TRADINGESSENTIALS("")
     local frame = TradingEssentialsMainFrame
     eq(frame.Tabs[1]:GetText(), "Stats")
@@ -3369,7 +3379,7 @@ test("the window's tabs follow the order, and the first one opens first", functi
     eq(Mock.Rect(frame.Tabs[1]).right < Mock.Rect(frame.Tabs[2]).left, true)
 
     SlashCmdList.TRADINGESSENTIALS("gold")
-    eq(frame.selectedTab, 4, "commands open a tab by name, wherever it stands")
+    eq(frame.selectedTab, 5, "commands open a tab by name, wherever it stands")
 end)
 
 test("the Stats tiles follow the order, in the open window too", function()
@@ -5322,7 +5332,214 @@ test("the add-on list has a description and a category in every language", funct
     for line in io.lines("TradingEssentials.toc") do
         lines[line:match("^## ([^:]+):") or ""] = true
     end
-    for _, locale in ipairs(LOCALES) do
+    
+-- Crafts -------------------------------------------------------------------------
+
+-- A recipe of the game: { itemID or { tiers }, quantity } per component slot.
+local function gameRecipe(world, recipeID, name, outputItemID, slots, options)
+    options = options or {}
+    local schematics = {}
+    for index, slot in ipairs(slots) do
+        local reagents = {}
+        for tier, itemID in ipairs(type(slot[1]) == "table" and slot[1] or { slot[1] }) do
+            reagents[tier] = { itemID = itemID }
+        end
+        schematics[index] = { reagents = reagents, quantityRequired = slot[2], reagentType = slot[3] or 1 }
+    end
+    world.recipes[recipeID] = {
+        name = name, icon = 1, outputItemID = outputItemID, quantityMin = options.outputQuantity or 1,
+        reagentSlotSchematics = schematics, learned = options.learned, salvage = options.salvage,
+    }
+end
+
+-- Opens a profession window on its recipes, and lets the addon read them.
+local function openProfession(world, recipeIDs, options)
+    options = options or {}
+    world.profession = { id = options.id or 171, name = options.name or "Alchemy", recipeIDs = recipeIDs, linked = options.linked }
+    Mock.Fire("TRADE_SKILL_SHOW")
+    Mock.RunTimers()
+    world.profession = nil
+end
+
+-- Herbs and ore make a flask, gems and herbs a cauldron. Auctionator gives the prices.
+local function craftsFixture(options)
+    options = options or {}
+    local auctionator = fakeAuctionator(options.prices or { [1001] = 300, [1002] = 100, [1003] = 900, [5001] = 1000, [5002] = 6000 }, {})
+    local ns, world = Mock.Boot({ auctionator = auctionator })
+    for itemID, name in pairs({ [1001] = "Herb", [1002] = "Ore", [1003] = "Gem", [5001] = "Flask", [5002] = "Cauldron" }) do
+        ns.RememberItem(itemID, name, 1, 1)
+    end
+    gameRecipe(world, 11, "Make flask", 5001, { { 1001, 2 }, { 1002, 1 } })
+    gameRecipe(world, 12, "Make cauldron", 5002, { { 1003, 5 }, { 1001, 1 } })
+    Mock.SetBagItem(0, 1, 1001, "Herb", 25)
+    Mock.SetBagItem(0, 2, 1002, "Ore", 3)
+    Mock.Fire("BAG_UPDATE_DELAYED")
+    Mock.RunTimers()
+    openProfession(world, { 11, 12 })
+    return ns, world
+end
+
+local function craftRow(rows, recipeID)
+    for _, row in ipairs(rows) do
+        if row.recipeID == recipeID then
+            return row
+        end
+    end
+end
+
+test("opening a profession keeps the recipes learned that make an item", function()
+    local ns, world = Mock.Boot()
+    gameRecipe(world, 11, "Make flask", 5001, { { 1001, 2 } })
+    gameRecipe(world, 12, "Not learned yet", 5002, { { 1001, 1 } }, { learned = false })
+    gameRecipe(world, 13, "Salvage", 5003, { { 1001, 1 } }, { salvage = true })
+    gameRecipe(world, 14, "Only optional components", 5004, { { 1001, 1, FINISHING } })
+    eq(ns.Crafting.HasRecipes(), false, "nothing before a profession opens")
+    openProfession(world, { 11, 12, 13, 14 })
+    local profession = TradingEssentialsDB.characters[PLAYER_KEY].professions[171]
+    eq(profession.name, "Alchemy")
+    eq(profession.recipes[11].name, "Make flask")
+    eq(profession.recipes[11].slots[1].quantity, 2)
+    eq(profession.recipes[12], nil, "not learned")
+    eq(profession.recipes[13], nil, "a salvage")
+    eq(profession.recipes[14], nil, "nothing it cannot do without")
+    eq(ns.Crafting.HasRecipes(), true)
+
+    openProfession(world, { 11 }, { id = 333, linked = true })
+    eq(TradingEssentialsDB.characters[PLAYER_KEY].professions[333], nil, "someone else's linked profession")
+end)
+
+test("a craft counts what the stock allows, at auction house prices, after the cut", function()
+    local ns = craftsFixture()
+    local rows = ns.Crafting.GetRows()
+    local flask = craftRow(rows, 11)
+    eq(flask.possible, 3, "the ore runs out first")
+    eq(flask.cost, 2 * 300 + 100, "held components still cost what they would sell for")
+    eq(flask.sale, 1000 * 0.95)
+    eq(flask.gain, 950 - 700)
+    near(flask.margin, 250 / 700, 0.0001)
+    eq(flask.totalGain, 3 * 250)
+    eq(ns.Crafting.MatchesFilter(flask, "ready"), true)
+
+    local cauldron = craftRow(rows, 12)
+    eq(cauldron.possible, 0)
+    eq(cauldron.holdsSome, true, "the herbs are there")
+    eq(#cauldron.missing, 1)
+    eq(cauldron.missing[1].quantity, 5, "the gems")
+    eq(cauldron.missingCost, 5 * 900)
+    eq(cauldron.totalGain, nil, "nothing to earn without crafting")
+    eq(ns.Crafting.MatchesFilter(cauldron, "short"), true)
+    eq(ns.Crafting.MatchesFilter(cauldron, "ready"), false)
+end)
+
+test("a craft uses every quality of a component, bound ones and the warband bank, not the mail", function()
+    local ns, world = craftsFixture()
+    gameRecipe(world, 15, "Make tonic", 5001, { { { 1001, 1004 }, 10 } })
+    Mock.SetBagItem(0, 3, 1004, "Herb (gold)", 4, { isBound = true })
+    Mock.SetBagItem(12, 1, 1001, "Herb", 11)
+    world.mails = { { subject = "Hi", items = { { name = "Herb", id = 1001, count = 50 } } } }
+    Mock.Fire("BANKFRAME_OPENED")
+    Mock.Fire("MAIL_SHOW")
+    Mock.RunTimers()
+    openProfession(world, { 11, 12, 15 })
+    eq(craftRow(ns.Crafting.GetRows(), 15).possible, 4, "25 + 4 + 11 herbs, ten a craft")
+end)
+
+test("a recipe several characters know goes to the one who can craft it most", function()
+    local ns = craftsFixture()
+    TradingEssentialsDB.characters["Alt-Hyjal"] = {
+        money = 0, stock = { bags = { [1001] = 100, [1002] = 50 }, bank = {}, mail = {} }, auctions = {},
+        professions = { [171] = { name = "Alchemy", readAt = 0,
+            recipes = { [11] = { name = "Make flask", outputItemID = 5001, outputQuantity = 1,
+                slots = { { tiers = { 1001 }, quantity = 2 }, { tiers = { 1002 }, quantity = 1 } } } } } },
+    }
+    local flask = craftRow(ns.Crafting.GetRows(), 11)
+    eq(flask.crafter, "Alt-Hyjal")
+    eq(flask.possible, 50)
+    eq(table.concat(flask.crafters, ","), "Alt-Hyjal,Primo-Hyjal")
+    eq(#ns.Crafting.GetRows(), 2, "once per recipe")
+    eq(craftRow(ns.Crafting.GetRows(PLAYER_KEY), 11).possible, 3, "one character's own stock")
+    eq(craftRow(ns.Crafting.GetRows("Alt-Hyjal"), 12), nil, "a recipe the alt does not know")
+end)
+
+local function openCrafts(ns)
+    local tables = captureTables(ns)
+    local segments = captureSegments(ns)
+    local values = captureTileValues(ns)
+    ns.UI.Open("crafts")
+    local box
+    for _, candidate in ipairs(Mock.FindFrames("UICheckButtonTemplate")) do
+        if Mock.IsWithin(candidate, TradingEssentialsMainFrame) and Mock.IsVisible(candidate) then
+            box = candidate
+        end
+    end
+    return tables[1], segments[1], values, box
+end
+
+local function craftIDs(list)
+    local ids = {}
+    for _, row in ipairs(list.rows) do
+        table.insert(ids, row.recipeID)
+    end
+    return table.concat(ids, ",")
+end
+
+test("the Crafts tab shows what can be crafted now, the best total gain first", function()
+    local ns, world = craftsFixture()
+    gameRecipe(world, 16, "Make tea", 5003, { { 1001, 1 } })
+    ns.RememberItem(5003, "Tea", 1, 1)
+    openProfession(world, { 11, 12, 16 })
+    local list, filter, values = openCrafts(ns)
+    eq(craftIDs(list), "11", "tea has no price, the cauldron lacks gems")
+    eq(values.recipes, "3")
+    eq(values.ready, "2", "the flask and the tea")
+    eq(values.gain, "750c", "the flask's three crafts")
+
+    filter("short")
+    eq(craftIDs(list), "12")
+    filter("all")
+    eq(craftIDs(list), "11,12", "the cauldron earns more per craft, but nothing until its gems are bought")
+end)
+
+test("unprofitable crafts show on request, and the choice is kept", function()
+    local ns, world = craftsFixture({ prices = { [1001] = 300, [1002] = 100, [1003] = 900, [5001] = 500, [5002] = 4000 } })
+    gameRecipe(world, 16, "Make tea", 5003, { { 1001, 1 } })
+    openProfession(world, { 11, 12, 16 })
+    local list, filter, _, box = openCrafts(ns)
+    eq(craftIDs(list), "", "the flask now loses money")
+    eq(box:GetChecked(), false)
+
+    box:SetChecked(true)
+    box.scripts.OnClick(box)
+    eq(TradingEssentialsDB.ui.showUnprofitable, true)
+    eq(craftIDs(list), "11,16", "the loss, then the tea without a price")
+    filter("all")
+    eq(#list.rows, 3)
+end)
+
+test("the Crafts tab says how to add recipes, and follows the selected character", function()
+    local ns = Mock.Boot()
+    local list = openCrafts(ns)
+    eq(list.Empty:IsShown(), true)
+    eq(list.Empty:GetText(), "Open a profession window to add its recipes.")
+    SlashCmdList.TRADINGESSENTIALS("crafts")
+    eq(TradingEssentialsMainFrame.Tabs[TradingEssentialsMainFrame.selectedTab]:GetText(), "Crafts", "its own command")
+end)
+
+test("a craft's tooltip lists its components, what is missing and what it earns", function()
+    local ns = craftsFixture()
+    local list = openCrafts(ns)
+    local cauldron = craftRow(ns.Crafting.GetRows(), 12)
+    GameTooltip.lines = {}
+    list.onEnter(UIParent, cauldron)
+    local text = table.concat(GameTooltip.lines, "\n")
+    eq(has(text, "Known by="), true)
+    eq(has(text, "Gem=0 / 5"), true, "a component missing")
+    eq(has(text, "Herb=25 / 1"), true, "a component held")
+    eq(has(text, "Missing for one craft=4500c"), true)
+    eq(has(text, "Gain per craft="), true)
+end)
+
+for _, locale in ipairs(LOCALES) do
         eq(lines["Notes-" .. locale], true, "description in " .. locale)
         eq(lines["Category-" .. locale], true, "category in " .. locale)
     end
@@ -5412,10 +5629,10 @@ end)
 layoutTest("table rows line up with their headers, on every tab", function()
     local ns, world = layoutFixture()
     local tables = captureTables(ns)
-    for _, tab in ipairs({ "auctions", "stock", "stats", "gold" }) do
+    for _, tab in ipairs({ "auctions", "stock", "crafts", "stats", "gold" }) do
         ns.UI.Open(tab)
     end
-    eq(#tables, 4)
+    eq(#tables, 5)
     for index, tbl in ipairs(tables) do
         local row = tbl.ScrollBox.rendered[1]
         eq(row ~= nil, true, "table " .. index .. " has rows")

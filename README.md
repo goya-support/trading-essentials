@@ -24,7 +24,7 @@ The installed folder is replaced every time, so keep nothing in it. Saved data l
 
 ## Usage
 
-`/tradingessentials` opens the window, as do the minimap icon and the Trading Essentials entry in the addon menu. `/tradingessentials auctions`, `stock`, `stats` and `gold` open a tab directly.
+`/tradingessentials` opens the window, as do the minimap icon and the Trading Essentials entry in the addon menu. `/tradingessentials auctions`, `stock`, `crafts`, `stats` and `gold` open a tab directly.
 
 Drag the minimap icon to move it. `/tradingessentials minimap` hides it or brings it back.
 
@@ -63,6 +63,7 @@ The **Order** section, at the end of the same page, puts three things in the ord
 | Tab | Content |
 | --- | --- |
 | **Stock** | The tab the window opens on. Tradable items, filtered by location (bags, personal bank, shared stock, mail, auction house), as a grid of large item icons with the quantity in the bottom right corner, as in the bags, or, with the buttons at the top right, as a list with the change over 7 days and an estimated value. The window remembers the view. **Show bound items**, at the bottom right, adds the bound items, which are always counted but hidden by default; item tooltips follow the same choice. |
+| **Crafts** | What your recipes can make from your stock, and what each craft would earn at the auction house: how many crafts the stock allows, the cost of a craft, its sale after the cut, the gain per craft, the margin and the total gain, best first. **Craftable now**, **Missing a few** (some components held, not all) or **All**; **Show unprofitable crafts**, at the bottom right, adds the crafts that lose money or have no known price. A row's tooltip lists the components held and needed, what buying the missing ones costs, and how the item sells. See [Crafts](#crafts). |
 | **Auctions** | History of sales, purchases, listings, expiries and cancellations, plus your active auctions, marked when undercut. |
 | **Stats** | Net result, profit on sales, sales, purchases, fees, sell-through, stock value and gold change, over 7, 30 or 90 days or all time, with the result per day and per item, which the search box narrows by name. See [What each item earns](#what-each-item-earns). |
 | **Gold** | Gold curve, change, average per day, best and worst day, peak, the auctions' share of the gains, and the breakdown by holder. |
@@ -83,6 +84,12 @@ The Stats tab's item table deduces, for each item of the period:
 - **Advice**: *Unsold* when nothing sold and deposits were lost, *Loss* when it sells for less than it costs, *Slow* when under 30% of at least four ended units sold, *Fees* when lost deposits and cancellations take over a quarter of what it brings, and *Good* when it earns money and 70% or more of at least four units sold.
 
 The **Profit on sales** tile adds up the items' profits. Unlike **Net profit**, which follows the money in and out, it leaves out the stock bought but not sold yet, and takes off the cost of what was sold.
+
+## Crafts
+
+The game lists a profession's recipes only while its window is open, so the Crafts tab knows a character's recipes from the last time each of their professions was opened: open them once on every crafter. Recipes that make an item count; recraft, salvage and enchantment recipes, and those with only optional components, do not.
+
+A craft uses the crafter's bags and bank and the Warband bank, every quality of a component and bound components included; the mail and the auctions on sale do not count. A recipe known to several characters goes to the one who can craft it the most, and the whole account view shows it once. Components cost their auction house price, even those already held, since selling them as they are is what crafting gives up, at the quality the shopping list buys (**Component quality**); a bound component costs nothing. The craft brings the least quantity it is sure to make, at its base quality, less the auction house cut: multicraft, resourcefulness and concentration are not estimated, so the real gain is often a little better. Prices come from Auctionator, otherwise the scan, otherwise your sales.
 
 ## Languages
 
@@ -139,6 +146,7 @@ The fake client used by the tests draws nothing and reflects my reading of the A
 15. **Quick sell**: the list holds what the bags can sell, a stack posts in one press, the price shown is the one the auction house shows, the deposit matches, and the game's confirmation dialog appears when it wants one. Space, Shift-Space and Backspace work, and Space jumps again once the tab is left. Several copies of an item that does not stack post one after the other.
 16. **Shopping list**: tracked recipes appear with their components, including recrafts. The price given before confirming is what is charged, the purchase arrives in the mail, and the list counts it straight away. Space buys then confirms.
 17. **Stock grid**: the window opens on the Stock tab, as a grid. The grid and list buttons at the top right of the tab show their drawings (four squares, three lines) and their tooltips. In the grid, the icons, their quality border, the highlight on hover and the quantity in the bottom right corner look like the bags, the lines are centred, and the tooltip on a slot is the same as on a row.
+18. **Crafts**: opening a profession window records its recipes (not those of a linked profession or a guild member's); the Crafts tab lists them with the right components, quantities and output, and follows the character menu.
 
 To inspect the data in game: `/dump TradingEssentials.db.ledger[#TradingEssentials.db.ledger]`.
 

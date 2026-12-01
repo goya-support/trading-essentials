@@ -61,6 +61,23 @@ ns.Translation = {
     ["Grid view"] = "격자 보기",
     ["Show bound items"] = "귀속 아이템 표시",
     ["Of which bound"] = "그중 귀속",
+
+    -- Crafts tab
+    ["Craftable now"] = "제작 가능",
+    ["Missing a few"] = "조금 부족",
+    ["Possible"] = "가능",
+    ["Cost"] = "비용",
+    ["Gain"] = "수익",
+    ["Total gain"] = "총 수익",
+    ["Known recipes"] = "알려진 제조법",
+    ["Possible gain"] = "가능 수익",
+    ["What the crafts your stock allows would earn, profitable ones only"] = "재고로 가능한 제작이 벌어들일 금액, 수익성 있는 것만",
+    ["Show unprofitable crafts"] = "수익성 없는 제작 표시",
+    ["Recipes are read when you open a profession window."] = "전문 기술 창을 열 때 제조법을 읽습니다.",
+    ["Open a profession window to add its recipes."] = "전문 기술 창을 열어 제조법을 추가하세요.",
+    ["Known by"] = "아는 캐릭터",
+    ["Gain per craft"] = "제작당 수익",
+    ["Missing for one craft"] = "제작 1회에 부족",
     ["Source: Auctionator"] = "출처: Auctionator",
     ["Source: your recent sales"] = "출처: 최근 판매 기록",
     ["Change over 7 days"] = "7일간 변화",
@@ -120,7 +137,7 @@ ns.Translation = {
     ["%d d"] = "%d일",
     ["%d h"] = "%d시간",
     ["%d min"] = "%d분",
-    ["Usage: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "사용법: /tradingessentials [auctions | stock | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
+    ["Usage: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]"] = "사용법: /tradingessentials [auctions | stock | crafts | stats | gold | scan | watch | unwatch | export | settings | minimap | tooltip]",
 
     -- Minimap icon
     ["Left-click: open or close"] = "왼쪽 클릭: 열기 또는 닫기",
