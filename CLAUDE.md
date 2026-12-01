@@ -48,6 +48,8 @@ nothing. Releases go through CurseForge (docs/development.md).
   the user in French.
 - The logic is tested outside the game; what only the client can show is checked in game by the user
   (README, "Check in game").
+- 2026-12-01: Claude may run `install.ps1` (without `-Clean`) on its own, to install the addon into the
+  user's local WoW once a change is ready; the user then reloads or restarts the game.
 
 ## Status
 
