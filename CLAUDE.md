@@ -39,8 +39,7 @@ nothing. Releases go through CurseForge (docs/development.md).
   `primo-ideas/trading-book` is no longer the remote.
 - 2026-11-24: the history is two commits: `License`, by the user (Joko Games, on purpose, not to be
   rewritten), then `Trading Essentials v1.0.0`, by Claude, which holds everything else. Commit
-  messages carry no `Directed-by` trailer any more. The tag `v1.0.0` is local until the user publishes
-  it (pushing it releases on CurseForge).
+  messages carry no `Directed-by` trailer any more.
 
 ## Working rules
 
@@ -72,3 +71,5 @@ nothing. Releases go through CurseForge (docs/development.md).
   their price too), sale after the cut, gain, margin, total gain. Filters Craftable now / Missing a few /
   All; unprofitable or unpriced crafts only with "Show unprofitable crafts" (`ui.showUnprofitable`).
   Multicraft, resourcefulness and concentration are not estimated.
+- 2026-12-01: released as tags `v1.0.0` (on `Trading Essentials v1.0.0`) and `v1.1.0` (with the Crafts
+  tab), both pushed. Pushing a tag publishes on CurseForge: only when the user asks.
